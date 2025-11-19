@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -11,6 +12,7 @@
             box-sizing: border-box;
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
         }
+
         body {
             background: #f8fafc;
             color: #334155;
@@ -21,7 +23,7 @@
             align-items: center;
             padding: 20px;
         }
-                
+
         .container {
             background: white;
             border-radius: 12px;
@@ -33,21 +35,21 @@
             display: flex;
             flex-direction: column;
         }
-        
+
         .content-area {
             padding: 32px;
             flex: 1;
             overflow-y: auto;
             position: relative;
         }
-        
+
         h1 {
             color: #1e293b;
             margin-bottom: 16px;
             font-size: 28px;
             text-align: center;
         }
-        
+
         h2 {
             color: #475569;
             margin: 20px 0 12px;
@@ -55,27 +57,27 @@
             border-bottom: 1px solid #e2e8f0;
             padding-bottom: 6px;
         }
-        
+
         h3 {
             color: #1e293b;
             margin: 16px 0 8px;
             font-size: 18px;
         }
-        
+
         p {
             margin-bottom: 12px;
             color: #475569;
             font-size: 16px;
             line-height: 1.6;
         }
-        
+
         .intro {
             font-size: 17px;
             color: #1e293b;
             text-align: center;
             margin-bottom: 24px;
         }
-        
+
         .survey-viz {
             margin: 24px 0;
             background: #f8fafc;
@@ -83,39 +85,38 @@
             border-radius: 8px;
             border-left: 3px solid #3b82f6;
         }
-        
+
         .survey-row {
             display: flex;
             align-items: center;
             margin-bottom: 10px;
         }
-        
+
         .survey-label {
             width: 70px;
             font-weight: 600;
             color: #1e293b;
         }
-        
+
         .survey-bar {
             height: 16px;
             border-radius: 8px;
             margin-right: 10px;
-            transition: width 1s ease;
         }
-        
+
         .survey-percent {
             font-weight: 600;
             color: #1e293b;
             min-width: 35px;
         }
-        
+
         .choice-buttons {
             margin: 32px 0;
             display: flex;
             flex-direction: column;
             gap: 12px;
         }
-        
+
         .choice-btn {
             display: block;
             width: 100%;
@@ -128,31 +129,31 @@
             transition: all 0.2s ease;
             text-align: center;
         }
-        
+
         .choice-btn.purple {
-            background: #8b5cf6;
+            background: #667eea;
             color: white;
         }
-        
+
         .choice-btn.blue {
             background: #3b82f6;
             color: white;
         }
-        
-        .choice-btn.orange {
-            background: #f59e0b;
+
+        .choice-btn.grey {
+            background: #949caa;
             color: white;
         }
-        
+
         .choice-btn:hover {
             transform: translateY(-2px);
             box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
         }
-        
+
         .reasons-section {
             margin: 24px 0;
         }
-        
+
         .reason-card {
             background: white;
             padding: 16px;
@@ -162,25 +163,25 @@
             transition: all 0.2s;
             animation: fadeIn 0.5s ease;
         }
-        
+
         .reason-card:hover {
             border-color: #8b5cf6;
             box-shadow: 0 2px 6px rgba(139, 92, 246, 0.1);
         }
-        
+
         .reason-title {
             font-weight: 600;
             font-size: 16px;
             margin-bottom: 6px;
             color: #1e293b;
         }
-        
+
         .reason-content {
             font-size: 15px;
             color: #475569;
             line-height: 1.5;
         }
-        
+
         .reflection-section {
             background: #f8fafc;
             padding: 20px;
@@ -188,27 +189,27 @@
             margin: 20px 0;
             border: 1px solid #e2e8f0;
         }
-        
+
         .reflection-question {
             font-weight: 600;
             margin: 10px 0;
             color: #374151;
             font-size: 16px;
         }
-        
+
         .followup-section {
             margin-top: 28px;
             padding-top: 20px;
             border-top: 1px solid #e2e8f0;
         }
-        
+
         .followup-questions {
             display: grid;
             grid-template-columns: 1fr;
             gap: 10px;
             margin-top: 14px;
         }
-        
+
         .followup-btn {
             background: white;
             border: 1px solid #e2e8f0;
@@ -220,20 +221,20 @@
             font-size: 15px;
             color: #475569;
         }
-        
+
         .followup-btn:hover {
             background: #f8fafc;
             border-color: #8b5cf6;
             color: #8b5cf6;
         }
-        
+
         .navigation-buttons {
             margin-top: 28px;
             display: flex;
             gap: 10px;
             flex-wrap: wrap;
         }
-        
+
         .nav-btn {
             padding: 12px 20px;
             border: none;
@@ -243,43 +244,55 @@
             cursor: pointer;
             transition: all 0.2s;
         }
-        
+
         .nav-btn.primary {
             background: #3b82f6;
             color: white;
             flex: 1;
         }
-        
+
         .nav-btn.secondary {
             background: #f1f5f9;
             color: #475569;
         }
-        
+
         .nav-btn:hover {
             transform: translateY(-1px);
-            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
         }
-        
+
         .page-transition {
             animation: fadeOut 0.3s ease;
         }
-        
+
         @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
-        
+
         @keyframes fadeOut {
-            from { opacity: 1; }
-            to { opacity: 0; }
+            from {
+                opacity: 1;
+            }
+
+            to {
+                opacity: 0;
+            }
         }
-        
+
         .chat-input-container {
             margin-top: 28px;
             border-top: 1px solid #e2e8f0;
             padding-top: 20px;
         }
-        
+
         .chat-input {
             display: flex;
             align-items: center;
@@ -288,7 +301,7 @@
             padding: 10px 14px;
             border: 1px solid #e2e8f0;
         }
-        
+
         .chat-input input {
             flex: 1;
             border: none;
@@ -297,7 +310,7 @@
             font-size: 15px;
             padding: 6px 10px;
         }
-        
+
         .chat-input button {
             background: #8b5cf6;
             color: white;
@@ -311,52 +324,56 @@
             cursor: pointer;
             transition: all 0.2s;
         }
-        
+
         .chat-input button:hover {
             background: #7c3aed;
         }
-        
+
         .back-btn {
-            background: none;
-            border: none;
-            color: #64748b;
+            background: #f1f5f9;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            color: #475569;
             cursor: pointer;
             font-size: 14px;
+            font-weight: 600;
             display: flex;
             align-items: center;
             gap: 4px;
             margin-bottom: 16px;
-            transition: color 0.2s;
+            padding: 8px 12px;
+            transition: all 0.2s;
         }
-        
+
         .back-btn:hover {
-            color: #475569;
+            background: #e2e8f0;
+            color: #334155;
         }
-        
+
         .full-answer-section {
             margin: 20px 0;
         }
-        
+
         .answer-list {
             list-style: none;
             padding: 0;
         }
-        
+
         .answer-list li {
             padding: 8px 0;
             color: #475569;
             line-height: 1.6;
             border-bottom: 1px solid #f1f5f9;
         }
-        
+
         .answer-list li:last-child {
             border-bottom: none;
         }
-        
+
         .answer-list strong {
             color: #1e293b;
         }
-        
+
         .sentiment-choice {
             text-align: center;
             margin: 20px 0;
@@ -365,6 +382,7 @@
         }
     </style>
 </head>
+
 <body>
     <div class="container">
         <div class="content-area" id="content-area">
@@ -378,7 +396,7 @@
             path: [],
             startTime: Date.now()
         };
-        
+
         function track(action, detail = {}) {
             engagementData.path.push({
                 action,
@@ -398,23 +416,23 @@
                     </div>
                     
                     <div class="survey-viz">
-                        <h3>In a recent U.S. survey:</h3>
+                        <h3>In a recent survey:</h3>
                         
                         <div class="survey-row">
                             <div class="survey-label">Yes</div>
-                            <div class="survey-bar" style="background: #10b981; width: 0%;" data-width="33%"></div>
+                            <div class="survey-bar" style="background: #10b981; width: 33%;"></div>
                             <div class="survey-percent">33%</div>
                         </div>
                         
                         <div class="survey-row">
                             <div class="survey-label">No</div>
-                            <div class="survey-bar" style="background: #ef4444; width: 0%;" data-width="42%"></div>
+                            <div class="survey-bar" style="background: #ef4444; width: 42%;"></div>
                             <div class="survey-percent">42%</div>
                         </div>
                         
                         <div class="survey-row">
                             <div class="survey-label">Unsure</div>
-                            <div class="survey-bar" style="background: #f59e0b; width: 0%;" data-width="25%"></div>
+                            <div class="survey-bar" style="background: #6b7280; width: 25%;"></div>
                             <div class="survey-percent">25%</div>
                         </div>
                     </div>
@@ -426,108 +444,112 @@
                     <div class="choice-buttons">
                         <button class="choice-btn purple" id="agree-btn">
                             Click to see what others who agree with you have to say
+
                         </button>
-                        <button class="choice-btn orange" id="challenge-btn">
+                        <button class="choice-btn grey" id="challenge-btn">
                             Click to see why you may be wrong
                         </button>
                     </div>
                 `
             },
+            // Updated contentData for reasonsFor section
             reasonsFor: {
                 title: "What Others Who Agree With You Say",
                 content: `
-                    <button class="back-btn" id="back-btn">
-                        ← Back
-                    </button>
-                    
-                    <p>Here are the most common reasons people give for wanting to live forever:</p>
-                    
-                    <div class="reasons-section">
-                        <div class="reason-card">
-                            <div class="reason-title">Endless opportunities</div>
-                            <div class="reason-content">Unlimited time to keep learning, creating, and mastering new skills.</div>
-                        </div>
-                        
-                        <div class="reason-card">
-                            <div class="reason-title">Health without decline</div>
-                            <div class="reason-content">Some people assume that immortality would mean staying at their healthiest age—free from long-term sickness and pain.</div>
-                        </div>
-                        
-                        <div class="reason-card">
-                            <div class="reason-title">Wealth and security</div>
-                            <div class="reason-content">Centuries to build resources and financial know-how for yourself and those you care about.</div>
-                        </div>
-                        
-                        <div class="reason-card">
-                            <div class="reason-title">Witnessing humanity's journey</div>
-                            <div class="reason-content">The chance to see how cultures, ideas, and technologies evolve—and possibly help shape them.</div>
-                        </div>
-                        
-                        <div class="reason-card">
-                            <div class="reason-title">Freedom to choose an ending</div>
-                            <div class="reason-content">Some people assume that they can end their life when they choose.</div>
-                        </div>
-                    </div>
-                    
-                    <div class="choice-buttons">
-                        <button class="choice-btn orange" id="continue-btn">
-                            Now explore the other side
-                        </button>
-                       
-                    </div>
-                `
+        <button class="back-btn" id="back-btn">
+            ← Back
+        </button>
+        
+        <p>Here are the most common reasons people give for wanting to live forever:</p>
+        
+        <div class="reasons-section">
+            <div class="reason-card">
+                <div class="reason-title">Endless opportunities</div>
+                <div class="reason-content">Unlimited time to keep learning, creating, and mastering new skills.</div>
+            </div>
+            
+            <div class="reason-card">
+                <div class="reason-title">Health without decline</div>
+                <div class="reason-content">Some people assume that immortality would mean staying at their healthiest age—free from long-term sickness and pain.</div>
+            </div>
+            
+            <div class="reason-card">
+                <div class="reason-title">Wealth and security</div>
+                <div class="reason-content">Centuries to build resources and financial know-how for yourself and those you care about.</div>
+            </div>
+            
+            <div class="reason-card">
+                <div class="reason-title">Witnessing humanity's journey</div>
+                <div class="reason-content">The chance to see how cultures, ideas, and technologies evolve—and possibly help shape them.</div>
+            </div>
+            
+            <div class="reason-card">
+                <div class="reason-title">Freedom to choose an ending</div>
+                <div class="reason-content">Some people assume that they can end their life when they choose.</div>
+            </div>
+        </div>
+        
+        <div class="choice-buttons">
+            <button class="choice-btn purple" id="continue-btn">
+                Reflect on Your Choice
+            </button>
+        </div>
+    `
             },
-            reasonsAgainst: {
+
+            // Updated contentData for reasonsAgainstWithOptions section
+            reasonsAgainstWithOptions: {
                 title: "Why You May Be Wrong",
                 content: `
-                    <button class="back-btn" id="back-btn">
-                        ← Back
-                    </button>
-                    
-                    <p>Now let's consider some common concerns about living forever:</p>
-                    
-                    <div class="reasons-section">
-                        <div class="reason-card">
-                            <div class="reason-title">Loss of motivation</div>
-                            <div class="reason-content">Without time limits, goals and projects may lose urgency.</div>
-                        </div>
-                        
-                        <div class="reason-card">
-                            <div class="reason-title">Overwhelming mental burden</div>
-                            <div class="reason-content">Trauma, regrets, and painful experiences could build across centuries, becoming harder to escape, forget, and accept. Some people believe that ignorance is bliss.</div>
-                        </div>
-                        
-                        <div class="reason-card">
-                            <div class="reason-title">Boredom and fading novelty</div>
-                            <div class="reason-content">Even amazing experiences may start to feel repetitive over time.</div>
-                        </div>
-                        
-                        <div class="reason-card">
-                            <div class="reason-title">Isolation</div>
-                            <div class="reason-content">Outliving loved ones repeatedly could lead to deep, ongoing loneliness.</div>
-                        </div>
-                        
-                        <div class="reason-card">
-                            <div class="reason-title">No ability to end life</div>
-                            <div class="reason-content">Some people assume that they cannot end their life when they choose.</div>
-                        </div>
-                        
-                        <div class="reason-card">
-                            <div class="reason-title">Eternal aging</div>
-                            <div class="reason-content">Some people assume that they will live with the pain and suffering of old age as time goes on.</div>
-                        </div>
-                    </div>
-                    
-                    <div class="choice-buttons">
-                        <button class="choice-btn purple" id="continue-btn">
-                            Reflect on Your Choice
-                        </button>
-                
-                    </div>
-                `
+        <button class="back-btn" id="back-btn">
+            ← Back
+        </button>
+        
+        <p>Now let's consider some common concerns about living forever:</p>
+        
+        <div class="reasons-section">
+            <div class="reason-card">
+                <div class="reason-title">Loss of motivation</div>
+                <div class="reason-content">Without time limits, goals and projects may lose urgency.</div>
+            </div>
+            
+            <div class="reason-card">
+                <div class="reason-title">Overwhelming mental burden</div>
+                <div class="reason-content">Trauma, regrets, and painful experiences could build across centuries, becoming harder to escape, forget, and accept. Some people believe that ignorance is bliss.</div>
+            </div>
+            
+            <div class="reason-card">
+                <div class="reason-title">Boredom and fading novelty</div>
+                <div class="reason-content">Even amazing experiences may start to feel repetitive over time.</div>
+            </div>
+            
+            <div class="reason-card">
+                <div class="reason-title">Isolation</div>
+                <div class="reason-content">Outliving loved ones repeatedly could lead to deep, ongoing loneliness.</div>
+            </div>
+            
+            <div class="reason-card">
+                <div class="reason-title">No ability to end life</div>
+                <div class="reason-content">Some people assume that they cannot end their life when they choose.</div>
+            </div>
+            
+            <div class="reason-card">
+                <div class="reason-title">Eternal aging</div>
+                <div class="reason-content">Some people assume that they will live with the pain and suffering of old age as time goes on.</div>
+            </div>
+        </div>
+        
+        <div class="choice-buttons">
+            <button class="choice-btn purple" id="reasons-for-btn">
+                What others who agree with you say
+            </button>
+        </div>
+    `
             },
-            reflection: {
-                title: "Reflecting on Your Choice",
+
+            
+        reflection: {
+            title: "Reflecting on Your Choice",
                 content: `
                     <button class="back-btn" id="back-btn">
                         ← Back
@@ -543,32 +565,16 @@
                         <div class="reflection-question">How would you feel and remember about the trauma and regrets you experienced over the last 100 years?</div>
                     </div>
                     
-                    <h3>Ask yourself:</h3>
-                    
-                    <div class="reason-card">
-                        <div class="reason-content">Would your answer change if you could not remain at your healthiest?</div>
-                    </div>
-                    
-                    <div class="reason-card">
-                        <div class="reason-content">Would your answer change if you could not end your life whenever you wanted?</div>
-                    </div>
-                    
-                    <div class="reason-card">
-                        <div class="reason-content">Would trauma, regrets, or boredom make living forever unbearable for you?</div>
-                    </div>
-                    
-                    <div class="choice-buttons">
-                        <button class="choice-btn blue" id="continue-btn">
-                            Continue Exploring
-                        </button>
+                 
+             
                         <button class="choice-btn purple" id="full-answer-btn">
-                            See Complete Answer
+                            Explore Full Perspective
                         </button>
                     </div>
                 `
-            },
-            fullAnswer: {
-                title: "Complete Perspective on Living Forever",
+        },
+        fullAnswer: {
+            title: "Complete Perspective on Living Forever",
                 content: `
                     <button class="back-btn" id="back-btn">
                         ← Back
@@ -637,38 +643,80 @@
                         <button class="nav-btn secondary" id="restart-btn">Start Over</button>
                     </div>
                 `
-            }
+        },
+        reasonsAgainstWithOptions: {
+            title: "Why You May Be Wrong",
+                content: `
+                    <button class="back-btn" id="back-btn">
+                        ← Back
+                    </button>
+                    
+                    <p>Now let's consider some common concerns about living forever:</p>
+                    
+                    <div class="reasons-section">
+                        <div class="reason-card">
+                            <div class="reason-title">Loss of motivation</div>
+                            <div class="reason-content">Without time limits, goals and projects may lose urgency.</div>
+                        </div>
+                        
+                        <div class="reason-card">
+                            <div class="reason-title">Overwhelming mental burden</div>
+                            <div class="reason-content">Trauma, regrets, and painful experiences could build across centuries, becoming harder to escape, forget, and accept. Some people believe that ignorance is bliss.</div>
+                        </div>
+                        
+                        <div class="reason-card">
+                            <div class="reason-title">Boredom and fading novelty</div>
+                            <div class="reason-content">Even amazing experiences may start to feel repetitive over time.</div>
+                        </div>
+                        
+                        <div class="reason-card">
+                            <div class="reason-title">Isolation</div>
+                            <div class="reason-content">Outliving loved ones repeatedly could lead to deep, ongoing loneliness.</div>
+                        </div>
+                        
+                        <div class="reason-card">
+                            <div class="reason-title">No ability to end life</div>
+                            <div class="reason-content">Some people assume that they cannot end their life when they choose.</div>
+                        </div>
+                        
+                        <div class="reason-card">
+                            <div class="reason-title">Eternal aging</div>
+                            <div class="reason-content">Some people assume that they will live with the pain and suffering of old age as time goes on.</div>
+                        </div>
+                    </div>
+                    
+                    <div class="choice-buttons">
+                       
+                        <button class="choice-btn purple" id="reasons-for-btn">
+                            What others who agree with you say
+                        </button>
+                    </div>
+                `
+        }
         };
 
         // Initialize the page
-        document.addEventListener('DOMContentLoaded', function() {
+        document.addEventListener('DOMContentLoaded', function () {
             loadStep('initial');
             track('page_loaded');
-            
-            // Animate survey bars after a short delay
-            setTimeout(() => {
-                document.querySelectorAll('.survey-bar').forEach(bar => {
-                    bar.style.width = bar.dataset.width;
-                });
-            }, 500);
         });
 
         // Load a specific step
         function loadStep(step) {
             const contentArea = document.getElementById('content-area');
             const data = contentData[step];
-            
+
             // Add transition effect
             contentArea.classList.add('page-transition');
-            
+
             setTimeout(() => {
                 contentArea.innerHTML = `
                     ${data.title ? `<h1>${data.title}</h1>` : ''}
                     ${data.content}
                 `;
-                
+
                 contentArea.classList.remove('page-transition');
-                
+
                 // Add event listeners for sentiment buttons
                 const agreeBtn = document.getElementById('agree-btn');
                 if (agreeBtn) {
@@ -677,36 +725,46 @@
                         loadStep('reasonsFor');
                     });
                 }
-                
+
                 const challengeBtn = document.getElementById('challenge-btn');
                 if (challengeBtn) {
                     challengeBtn.addEventListener('click', () => {
                         track('chose_challenge_perspective');
-                        loadStep('reasonsAgainst');
+                        loadStep('reasonsAgainstWithOptions');
                     });
                 }
-                
+
                 // Add event listeners for continue buttons
                 const continueBtn = document.getElementById('continue-btn');
                 if (continueBtn) {
                     continueBtn.addEventListener('click', nextStep);
                 }
-                
+
+                // Add event listener for reasons-for button
+                const reasonsForBtn = document.getElementById('reasons-for-btn');
+                if (reasonsForBtn) {
+                    reasonsForBtn.addEventListener('click', () => {
+                        track('viewed_reasons_for');
+                        loadStep('reasonsFor');
+                    });
+                }
+
                 // Add event listener for full answer button
                 const fullAnswerBtn = document.getElementById('full-answer-btn');
                 if (fullAnswerBtn) {
                     fullAnswerBtn.addEventListener('click', () => {
                         track('viewed_full_answer');
-                        loadStep('fullAnswer');
+                        // Redirect to external URL instead of showing full answer
+                        window.location.href = 'https://gozoom.com/s/e8de83e0-b2fb-4e05-822c-864ebed68a6d?answer=yes&utm_content=answer_yes&scrollToMessage=3';
                     });
                 }
-                
+
                 // Add event listener for back button
                 const backBtn = document.getElementById('back-btn');
                 if (backBtn) {
                     backBtn.addEventListener('click', previousStep);
                 }
-                
+
                 // Add event listener for restart button
                 const restartBtn = document.getElementById('restart-btn');
                 if (restartBtn) {
@@ -715,10 +773,10 @@
                         loadStep('initial');
                     });
                 }
-                
+
                 // Add event listeners for followup buttons
                 document.querySelectorAll('.followup-btn').forEach(btn => {
-                    btn.addEventListener('click', function() {
+                    btn.addEventListener('click', function () {
                         track('selected_followup_question', { question: this.textContent });
                         document.querySelector('.chat-input input').value = this.textContent;
                     });
@@ -727,22 +785,24 @@
         }
 
         // Move to the next step
-        function nextStep() {
-            const currentTitle = document.querySelector('h1')?.textContent || '';
-            
-            if (currentTitle.includes("What Others Who Agree With You Say")) {
-                loadStep('reasonsAgainst');
-            } else if (currentTitle.includes("Why You May Be Wrong")) {
-                loadStep('reflection');
-            } else if (currentTitle.includes("Reflecting on Your Choice")) {
-                loadStep('fullAnswer');
-            }
+       // Updated nextStep function to handle the new flow
+            function nextStep() {
+                const currentTitle = document.querySelector('h1')?.textContent || '';
+
+        if (currentTitle.includes("What Others Who Agree With You Say")) {
+            loadStep('reflection');
+        } else if (currentTitle.includes("Why You May Be Wrong")) {
+            loadStep('reflection');
+        } else if (currentTitle.includes("Reflecting on Your Choice")) {
+            // Redirect to external URL instead of showing full answer
+            window.location.href = 'https://gozoom.com/s/e8de83e0-b2fb-4e05-822c-864ebed68a6d?answer=yes&utm_content=answer_yes&scrollToMessage=3';
         }
+}
 
         // Move to the previous step
         function previousStep() {
             const currentTitle = document.querySelector('h1')?.textContent || '';
-            
+
             if (currentTitle.includes("What Others Who Agree With You Say")) {
                 loadStep('initial');
             } else if (currentTitle.includes("Why You May Be Wrong")) {
@@ -755,4 +815,5 @@
         }
     </script>
 </body>
+
 </html>
