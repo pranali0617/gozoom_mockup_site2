@@ -391,6 +391,10 @@
     </div>
 
     <script>
+        // Navigation history to handle back button properly
+        let navigationHistory = ['initial'];
+        let currentStep = 'initial';
+
         // Engagement tracking
         let engagementData = {
             path: [],
@@ -416,7 +420,7 @@
                     </div>
                     
                     <div class="survey-viz">
-                        <h3>In a recent survey:</h3>
+                        <h3>Survey Results:</h3>
                         
                         <div class="survey-row">
                             <div class="survey-label">Yes</div>
@@ -444,7 +448,6 @@
                     <div class="choice-buttons">
                         <button class="choice-btn purple" id="agree-btn">
                             Click to see what others who agree with you have to say
-
                         </button>
                         <button class="choice-btn grey" id="challenge-btn">
                             Click to see why you may be wrong
@@ -452,200 +455,51 @@
                     </div>
                 `
             },
-            // Updated contentData for reasonsFor section
             reasonsFor: {
                 title: "What Others Who Agree With You Say",
                 content: `
-        <button class="back-btn" id="back-btn">
-            ← Back
-        </button>
-        
-        <p>Here are the most common reasons people give for wanting to live forever:</p>
-        
-        <div class="reasons-section">
-            <div class="reason-card">
-                <div class="reason-title">Endless opportunities</div>
-                <div class="reason-content">Unlimited time to keep learning, creating, and mastering new skills.</div>
-            </div>
-            
-            <div class="reason-card">
-                <div class="reason-title">Health without decline</div>
-                <div class="reason-content">Some people assume that immortality would mean staying at their healthiest age—free from long-term sickness and pain.</div>
-            </div>
-            
-            <div class="reason-card">
-                <div class="reason-title">Wealth and security</div>
-                <div class="reason-content">Centuries to build resources and financial know-how for yourself and those you care about.</div>
-            </div>
-            
-            <div class="reason-card">
-                <div class="reason-title">Witnessing humanity's journey</div>
-                <div class="reason-content">The chance to see how cultures, ideas, and technologies evolve—and possibly help shape them.</div>
-            </div>
-            
-            <div class="reason-card">
-                <div class="reason-title">Freedom to choose an ending</div>
-                <div class="reason-content">Some people assume that they can end their life when they choose.</div>
-            </div>
-        </div>
-        
-        <div class="choice-buttons">
-            <button class="choice-btn purple" id="continue-btn">
-                Reflect on Your Choice
-            </button>
-        </div>
-    `
-            },
-
-            // Updated contentData for reasonsAgainstWithOptions section
-            reasonsAgainstWithOptions: {
-                title: "Why You May Be Wrong",
-                content: `
-        <button class="back-btn" id="back-btn">
-            ← Back
-        </button>
-        
-        <p>Now let's consider some common concerns about living forever:</p>
-        
-        <div class="reasons-section">
-            <div class="reason-card">
-                <div class="reason-title">Loss of motivation</div>
-                <div class="reason-content">Without time limits, goals and projects may lose urgency.</div>
-            </div>
-            
-            <div class="reason-card">
-                <div class="reason-title">Overwhelming mental burden</div>
-                <div class="reason-content">Trauma, regrets, and painful experiences could build across centuries, becoming harder to escape, forget, and accept. Some people believe that ignorance is bliss.</div>
-            </div>
-            
-            <div class="reason-card">
-                <div class="reason-title">Boredom and fading novelty</div>
-                <div class="reason-content">Even amazing experiences may start to feel repetitive over time.</div>
-            </div>
-            
-            <div class="reason-card">
-                <div class="reason-title">Isolation</div>
-                <div class="reason-content">Outliving loved ones repeatedly could lead to deep, ongoing loneliness.</div>
-            </div>
-            
-            <div class="reason-card">
-                <div class="reason-title">No ability to end life</div>
-                <div class="reason-content">Some people assume that they cannot end their life when they choose.</div>
-            </div>
-            
-            <div class="reason-card">
-                <div class="reason-title">Eternal aging</div>
-                <div class="reason-content">Some people assume that they will live with the pain and suffering of old age as time goes on.</div>
-            </div>
-        </div>
-        
-        <div class="choice-buttons">
-            <button class="choice-btn purple" id="reasons-for-btn">
-                What others who agree with you say
-            </button>
-        </div>
-    `
-            },
-
-            
-        reflection: {
-            title: "Reflecting on Your Choice",
-                content: `
                     <button class="back-btn" id="back-btn">
                         ← Back
                     </button>
                     
-                    <div class="reflection-section">
-                        <p>Imagine your life 100 years from now:</p>
+                    <p>Here are the most common reasons people give for wanting to live forever:</p>
+                    
+                    <div class="reasons-section">
+                        <div class="reason-card">
+                            <div class="reason-title">Endless opportunities</div>
+                            <div class="reason-content">Unlimited time to keep learning, creating, and mastering new skills.</div>
+                        </div>
                         
-                        <div class="reflection-question">How bored would you be?</div>
-                        <div class="reflection-question">How motivated would you feel?</div>
-                        <div class="reflection-question">How would you feel if all of the people your age are gone?</div>
-                        <div class="reflection-question">How lonely would you feel?</div>
-                        <div class="reflection-question">How would you feel and remember about the trauma and regrets you experienced over the last 100 years?</div>
+                        <div class="reason-card">
+                            <div class="reason-title">Health without decline</div>
+                            <div class="reason-content">Some people assume that immortality would mean staying at their healthiest age—free from long-term sickness and pain.</div>
+                        </div>
+                        
+                        <div class="reason-card">
+                            <div class="reason-title">Wealth and security</div>
+                            <div class="reason-content">Centuries to build resources and financial know-how for yourself and those you care about.</div>
+                        </div>
+                        
+                        <div class="reason-card">
+                            <div class="reason-title">Witnessing humanity's journey</div>
+                            <div class="reason-content">The chance to see how cultures, ideas, and technologies evolve—and possibly help shape them.</div>
+                        </div>
+                        
+                        <div class="reason-card">
+                            <div class="reason-title">Freedom to choose an ending</div>
+                            <div class="reason-content">Some people assume that they can end their life when they choose.</div>
+                        </div>
                     </div>
                     
-                 
-             
-                        <button class="choice-btn purple" id="full-answer-btn">
-                            Explore Full Perspective
+                    <div class="choice-buttons">
+                        <button class="choice-btn purple" id="continue-btn">
+                            Reflect on Your Choice
                         </button>
                     </div>
                 `
-        },
-        fullAnswer: {
-            title: "Complete Perspective on Living Forever",
-                content: `
-                    <button class="back-btn" id="back-btn">
-                        ← Back
-                    </button>
-                    
-                    <div class="full-answer-section">
-                        <h3>Common Reasons For Living Forever</h3>
-                        <ul class="answer-list">
-                            <li><strong>Endless opportunities:</strong> Unlimited time to keep learning, creating, and mastering new skills.</li>
-                            <li><strong>Health without decline:</strong> Some people assume that immortality would mean staying at their healthiest age—free from long-term sickness and pain.</li>
-                            <li><strong>Wealth and security:</strong> Centuries to build resources and financial know-how for yourself and those you care about.</li>
-                            <li><strong>Witnessing humanity's journey:</strong> The chance to see how cultures, ideas, and technologies evolve—and possibly help shape them.</li>
-                            <li><strong>Freedom to choose an ending:</strong> Some people assume that they can end their life when they choose.</li>
-                        </ul>
-                    </div>
-
-                    <div class="full-answer-section">
-                        <h3>Common Reasons Against Living Forever</h3>
-                        <ul class="answer-list">
-                            <li><strong>Loss of motivation:</strong> Without time limits, goals and projects may lose urgency.</li>
-                            <li><strong>Overwhelming mental burden:</strong> Trauma, regrets, and painful experiences could build across centuries, becoming harder to escape, forget, and accept. Some people believe that ignorance is bliss.</li>
-                            <li><strong>Boredom and fading novelty:</strong> Even amazing experiences may start to feel repetitive over time.</li>
-                            <li><strong>Isolation:</strong> Outliving loved ones repeatedly could lead to deep, ongoing loneliness.</li>
-                            <li><strong>No ability to end life:</strong> Some people assume that they cannot end their life when they choose.</li>
-                            <li><strong>Eternal aging:</strong> Some people assume that they will live with the pain and suffering of old age as time goes on.</li>
-                        </ul>
-                    </div>
-
-                    <div class="full-answer-section">
-                        <h3>Reflecting on Your Choice</h3>
-                        <p style="color: #475569; line-height: 1.7; margin-bottom: 12px;">
-                            Imagine your life 100 years from now. How bored would you be? How motivated would you feel? 
-                            How would you feel if all of the people your age are gone? How lonely would you feel? 
-                            How would you feel and remember about the trauma and regrets you experienced over the last 100 years?
-                        </p>
-                        <p style="color: #475569; font-weight: 600; margin: 16px 0 8px 0;">Ask yourself:</p>
-                        <ul class="answer-list">
-                            <li>Would your answer change if you could not remain at your healthiest?</li>
-                            <li>Would your answer change if you could not end your life whenever you wanted?</li>
-                            <li>Would trauma, regrets, or boredom make living forever unbearable for you?</li>
-                        </ul>
-                    </div>
-
-                    <div class="followup-section">
-                        <h3>Follow-up questions for Goz (or ask your own):</h3>
-                        <div class="followup-questions">
-                            <button class="followup-btn">How can I maintain my motivation if I am immortal?</button>
-                            <button class="followup-btn">How can I deal with trauma and regrets if I live forever?</button>
-                            <button class="followup-btn">How can I avoid boredom and keep growing stronger across centuries?</button>
-                        </div>
-                    </div>
-
-                    <div class="chat-input-container">
-                        <div class="chat-input">
-                            <input type="text" placeholder="Ask anything about living forever...">
-                            <button>
-                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <line x1="22" y1="2" x2="11" y2="13"></line>
-                                    <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
-                                </svg>
-                            </button>
-                        </div>
-                    </div>
-                    
-                    <div class="navigation-buttons">
-                        <button class="nav-btn secondary" id="restart-btn">Start Over</button>
-                    </div>
-                `
-        },
-        reasonsAgainstWithOptions: {
-            title: "Why You May Be Wrong",
+            },
+            reasonsAgainst: {
+                title: "Why You May Be Wrong",
                 content: `
                     <button class="back-btn" id="back-btn">
                         ← Back
@@ -686,13 +540,36 @@
                     </div>
                     
                     <div class="choice-buttons">
-                       
-                        <button class="choice-btn purple" id="reasons-for-btn">
-                            What others who agree with you say
+                        <button class="choice-btn purple" id="continue-btn">
+                            Reflect on Your Choice
                         </button>
                     </div>
                 `
-        }
+            },
+            reflection: {
+                title: "Reflecting on Your Choice",
+                content: `
+                    <button class="back-btn" id="back-btn">
+                        ← Back
+                    </button>
+                    
+                    <div class="reflection-section">
+                        <p>Imagine your life 100 years from now:</p>
+                        
+                        <div class="reflection-question">How bored would you be?</div>
+                        <div class="reflection-question">How motivated would you feel?</div>
+                        <div class="reflection-question">How would you feel if all of the people your age are gone?</div>
+                        <div class="reflection-question">How lonely would you feel?</div>
+                        <div class="reflection-question">How would you feel and remember about the trauma and regrets you experienced over the last 100 years?</div>
+                    </div>
+                    
+                    <div class="choice-buttons">
+                        <button class="choice-btn purple" id="full-answer-btn">
+                            Explore Complete Answer
+                        </button>
+                    </div>
+                `
+            }
         };
 
         // Initialize the page
@@ -706,6 +583,12 @@
             const contentArea = document.getElementById('content-area');
             const data = contentData[step];
 
+            // Update navigation history
+            if (step !== currentStep) {
+                navigationHistory.push(step);
+                currentStep = step;
+            }
+
             // Add transition effect
             contentArea.classList.add('page-transition');
 
@@ -717,103 +600,72 @@
 
                 contentArea.classList.remove('page-transition');
 
-                // Add event listeners for sentiment buttons
-                const agreeBtn = document.getElementById('agree-btn');
-                if (agreeBtn) {
-                    agreeBtn.addEventListener('click', () => {
-                        track('chose_agree_perspective');
-                        loadStep('reasonsFor');
-                    });
-                }
-
-                const challengeBtn = document.getElementById('challenge-btn');
-                if (challengeBtn) {
-                    challengeBtn.addEventListener('click', () => {
-                        track('chose_challenge_perspective');
-                        loadStep('reasonsAgainstWithOptions');
-                    });
-                }
-
-                // Add event listeners for continue buttons
-                const continueBtn = document.getElementById('continue-btn');
-                if (continueBtn) {
-                    continueBtn.addEventListener('click', nextStep);
-                }
-
-                // Add event listener for reasons-for button
-                const reasonsForBtn = document.getElementById('reasons-for-btn');
-                if (reasonsForBtn) {
-                    reasonsForBtn.addEventListener('click', () => {
-                        track('viewed_reasons_for');
-                        loadStep('reasonsFor');
-                    });
-                }
-
-                // Add event listener for full answer button
-                const fullAnswerBtn = document.getElementById('full-answer-btn');
-                if (fullAnswerBtn) {
-                    fullAnswerBtn.addEventListener('click', () => {
-                        track('viewed_full_answer');
-                        // Redirect to external URL instead of showing full answer
-                        window.location.href = 'https://gozoom.com/s/e8de83e0-b2fb-4e05-822c-864ebed68a6d?answer=yes&utm_content=answer_yes&scrollToMessage=3';
-                    });
-                }
-
-                // Add event listener for back button
-                const backBtn = document.getElementById('back-btn');
-                if (backBtn) {
-                    backBtn.addEventListener('click', previousStep);
-                }
-
-                // Add event listener for restart button
-                const restartBtn = document.getElementById('restart-btn');
-                if (restartBtn) {
-                    restartBtn.addEventListener('click', () => {
-                        track('restarted_exploration');
-                        loadStep('initial');
-                    });
-                }
-
-                // Add event listeners for followup buttons
-                document.querySelectorAll('.followup-btn').forEach(btn => {
-                    btn.addEventListener('click', function () {
-                        track('selected_followup_question', { question: this.textContent });
-                        document.querySelector('.chat-input input').value = this.textContent;
-                    });
-                });
+                // Set up event listeners
+                setupEventListeners(step);
             }, 300);
         }
 
-        // Move to the next step
-       // Updated nextStep function to handle the new flow
-            function nextStep() {
-                const currentTitle = document.querySelector('h1')?.textContent || '';
+        function setupEventListeners(step) {
+            // Main exploration paths
+            const agreeBtn = document.getElementById('agree-btn');
+            if (agreeBtn) {
+                agreeBtn.addEventListener('click', () => {
+                    track('chose_agree_perspective');
+                    loadStep('reasonsFor');
+                });
+            }
 
-        if (currentTitle.includes("What Others Who Agree With You Say")) {
-            loadStep('reflection');
-        } else if (currentTitle.includes("Why You May Be Wrong")) {
-            loadStep('reflection');
-        } else if (currentTitle.includes("Reflecting on Your Choice")) {
-            // Redirect to external URL instead of showing full answer
-            window.location.href = 'https://gozoom.com/s/e8de83e0-b2fb-4e05-822c-864ebed68a6d?answer=yes&utm_content=answer_yes&scrollToMessage=3';
+            const challengeBtn = document.getElementById('challenge-btn');
+            if (challengeBtn) {
+                challengeBtn.addEventListener('click', () => {
+                    track('chose_challenge_perspective');
+                    loadStep('reasonsAgainst');
+                });
+            }
+
+            // Continue buttons
+            const continueBtn = document.getElementById('continue-btn');
+            if (continueBtn) {
+                continueBtn.addEventListener('click', () => {
+                    track('continued_to_reflection');
+                    loadStep('reflection');
+                });
+            }
+
+            // Full answer button - now redirects to external link
+            const fullAnswerBtn = document.getElementById('full-answer-btn');
+            if (fullAnswerBtn) {
+                fullAnswerBtn.addEventListener('click', () => {
+                    track('redirected_to_external_link');
+                    window.location.href = 'https://gozoom.com/s/e8de83e0-b2fb-4e05-822c-864ebed68a6d?answer=yes&utm_content=answer_yes&scrollToMessage=3';
+                });
+            }
+
+            // Back button
+            const backBtn = document.getElementById('back-btn');
+            if (backBtn) {
+                backBtn.addEventListener('click', goBack);
+            }
+
+            // Follow-up questions
+            document.querySelectorAll('.followup-btn').forEach(btn => {
+                btn.addEventListener('click', function () {
+                    track('selected_followup_question', { question: this.textContent });
+                    document.querySelector('.chat-input input').value = this.textContent;
+                });
+            });
         }
-}
 
-        // Move to the previous step
-        function previousStep() {
-            const currentTitle = document.querySelector('h1')?.textContent || '';
-
-            if (currentTitle.includes("What Others Who Agree With You Say")) {
-                loadStep('initial');
-            } else if (currentTitle.includes("Why You May Be Wrong")) {
-                loadStep('initial');
-            } else if (currentTitle.includes("Reflecting on Your Choice")) {
-                loadStep('reasonsAgainst');
-            } else if (currentTitle.includes("Complete Perspective")) {
-                loadStep('reflection');
+        // Go back to previous step
+        function goBack() {
+            if (navigationHistory.length > 1) {
+                navigationHistory.pop(); // Remove current step
+                const previousStep = navigationHistory[navigationHistory.length - 1];
+                currentStep = previousStep;
+                loadStep(previousStep);
+                track('went_back', { from: currentStep, to: previousStep });
             }
         }
     </script>
 </body>
-
 </html>
